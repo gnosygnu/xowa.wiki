@@ -1,0 +1,65 @@
+== Release: v2.6.3.1 (2015-06-14 18:50 Sun) ==
+I'm trying something different with blog entries. I'm going to expand upon changes in the current release here, and give a preview of next week's release. I think the prior method was not offering much information. The new way takes more time to write, but hopefully it will be worth it.
+
+With that said, here goes.
+
+=== Fix for images sometimes not being shown for v1 users ===
+v2.5.4 introduced a bug for users with v1 image databases (.sqlite). Here's a possible use case:
+* User has English Wikipedia v1 image databases (.sqlite3)
+* User upgraded to v2.5.4
+* User imported the latest en.wikipedia.org
+* User no longer sees any images
+
+The problem was that v2.5.4 automatically creates v2 image databases (.xowa) whenever a new wiki is imported. Furthermore, XOWA had logic that said if you had v2 and v1, use v2 first. As a result, the v1 databases were ignored.
+
+v2.6.2 now prefers v1 over v2. This should automatically fix anyone who encountered the problem above. Of course, if a v1 user moves to v2, then they would have to move / delete the v1 databases in order to see v2.
+
+If you find your images are still not working, please post as per [[Help:Feedback]]
+
+=== Mac OS X now defaults to WebKit instead of XULRunner ===
+Mac OS X had two major issues:
+* '''Web browser would sometimes reset to blank when minimizing or switching tabs / windows''': This seems to have been fixed in a later XULRunner release (24+).
+* '''Hover over doesn't work''': This appears to be a known Mozilla/XULRunner issue and may not be fixed for some time. See: https://bugs.eclipse.org/bugs/show_bug.cgi?id=246830
+
+The first item can be fixed by upgrading XULRunner, but I would also have to upgrade SWT as well. Unfortunately, I'm waiting on SWT to fix a bug before I can upgrade it: https://bugs.eclipse.org/bugs/show_bug.cgi?id=429739
+
+For now, I decided to move Mac OS X to use WebKit. The initial results looked good.
+
+For anyone curious, this was done by adding "app.gui.browser_type = 'webkit';" to "bin/macosx_64/xowa/cfg/xowa_cfg_os_default.gfs". If you want to change back to XULRunner, change "xowa_cfg_os.gfs" to "app.gui.browser_type = 'mozilla';"
+
+I'm still including XULRunner in the Mac OS X app packages for now, though I may end up dropping them entirely in a future release.
+
+=== Fixes for highlight-all-words ===
+v2.5.4 introduced multiple highlights when using the find feature. Unfortunately, there were two bugs I couldn't fix for that release:
+
+* Multiple highlighting didn't work if the find-word occurred multiple times in the same paragraph
+* Multiple highlighting didn't work for the first find after word wrap
+
+Fixing the first was actually difficult, and I ended up rewriting the entire javascript function.
+
+The new version is at /xowa/bin/any/xowa/html/res/src/xowa/find/xowa_find_html.js
+
+=== Support for Wikidata import by entities ===
+The wikidata dumps have been delayed for a while. The last good dump was http://dumps.wikimedia.org/wikidatawiki/20150330/. In addition, Wikimedia had an outage in the dump service. See https://phabricator.wikimedia.org/T98585. Dumps have resumed, but it looks like wikidata is queued as one of the last ones.
+
+As I've been delaying the image databases until I got a new wikidata, I decided to do something else besides waiting. Wikimedia also generates JSON dumps and these have been running consistently every week for the past two months. See http://dumps.wikimedia.org/wikidatawiki/entities/
+
+With this in mind, I wrote some very basic import code to build a wikidata wiki from the JSON dump. It's not perfect, but it allows me to make progress with the image databases. For more info, see: [[Help:Import/Command-line/Wikidata]]
+
+=== More improvements for XOWA droid alpha ===
+I've added a number of improvements for the XOWA droid alpha. The last release would not work on Android KitKat, and probably other versions as well. I've since tested on 2 other devices, and got them working. I've also added quite a bunch of other stability changes.
+
+=== Other minor changes ===
+There were 2 parser fixes worth mentioning:
+* '''&lt;q>''': XOWA would show '''&lt;q>''' instead of quotation marks (")
+* '''&#91;[Category:]]''': XOWA would show blank &#91;[Category:]] at the bottom of many pages. I fixed this by changing the regular expression, but it pretty much requires Java 1.7
+
+=== Next release ===
+At this point, I'm focusing on uploading an English Wikipedia that can be used for XOWA droid. I'm generating an html dump build now and should have it uploaded in the next week or so. In addition, I'm also going to re-upload the English Wikipedia images as the current v2 batch won't work on Android (they have file sizes greater than 2 GB)
+
+Development-wise, I'm planning the following
+* More changes for XOWA droid including a Table of Contents and Search
+* Change the existing bookmark system to be run from a sqlite database
+* Update the home wiki to run from a sqlite database
+
+Finally, for image databases, I'm only planning to upload the latest images for 2015-06-02 English Wikipedia. I'll be uploading v2 as well as v1 (.sqlite3)
