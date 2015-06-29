@@ -3,7 +3,7 @@ XOWA is also available as an Android application.
 == Overview ==
 The XOWA Android application is in an alpha state. Please note the following details:
 
-* The apk works on the following devices: <ref name='anselm_android_testing'/>
+* The apk works on the following devices:
 ** Samsung Galaxy S (Froyo)
 ** Samsung Galaxy Note 2 (KitKat)
 ** Samsung Galaxy Tab 4 (KitKat)
@@ -55,7 +55,7 @@ The XOWA Android application is in an alpha state. Please note the following det
 ** simple.wikipedia.org-html.xowa
 
 === Install XOWA.apk ===
-* Download the apk from http://sourceforge.net/projects/xowa/files/support/alphas/xowa_v0.1.apk
+* Download the apk from https://github.com/gnosygnu/xowa/releases/download/v0.1/xowa_v0.1.apk
 * Copy it on your microSD card. For example, place it at <code>Z:\xowa_v0.apk</code>
 * Navigate to it using the "My Files" application, or any similar "File explorer" application
 * Select it and install it
@@ -102,9 +102,3 @@ If you want to help out, please post any of the following to https://github.com/
 * Find word
 * Search
 * Switch to desktop CSS
-
-<references>
-<ref name='anselm_android_testing'>
-See: https://sourceforge.net/p/xowa/discussion/general/thread/cd3d55ee/
-</ref>
-</references>
