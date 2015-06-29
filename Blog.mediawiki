@@ -1,3 +1,62 @@
+== Release: v2.6.5.1 (2015-06-28 21:30 Sun) ==
+=== Updated versions of SWT and XULRunner ===
+XOWA had been using 3-year old versions of SWT and XULRunner. Unfortunately, I haven't been able to update due to this SWT bug: https://bugs.eclipse.org/bugs/show_bug.cgi?id=429739
+
+Fortunately, this was fixed in the SWT 4.5 major release. As such, I've upgraded both SWT and XULRunner. Although this is a major infrastructure change, it will have probably only three noticeable changes:
+
+* '''Large upgrade packages for 2.6.5''': Since I'm re-releasing XULRunner, the upgrade packages will be much larger than normal
+* '''Print button available''': This was fixed in SWT 4.3, but I've only been able to include the fix now. See [[Help:Printing]]
+* '''Downloading wikis on some Linux distros won't crash''': For some reason, some recent Linux distros started crashing under the old XULRunner 10 when downloading items. XULRunner 17 and up doesn't seem to have this problem. See: https://sourceforge.net/p/xowa/tickets/375/
+
+For more information, see: [[Help:SWT]] [[Help:HTML Browser]]
+
+=== Fix for wikis not working because of old image databases ===
+This was broken during the general database redesign in v2.4.3. XOWA was assuming that v1 image databases would have a format of "fsdb.atr.00.sqlite3". Instead some were "fsdb.atr#00.sqlite3". This only affects image databases from late 2013 and early 2014.
+
+For more information, see: https://sourceforge.net/p/xowa/discussion/defects/thread/11a01c27/
+
+Also, thanks to William for patiently working with me to troubleshoot the issue.
+
+=== Release of English Wikipedia text-only version for Android Alpha ===
+I had a minor snafu in uploading the English Wikipedia html dumps to archive.org. See: http://archive.org/post/1041291/item-does-not-have-metadata-https-ia902300usarchiveorg-editphpidentifierxowa_enwiki_latest. However, I did get them uploaded. See [[Help:Android/Alpha]]
+
+=== Addition of Special:XowaDiags for troubleshooting ===
+I created a new Special page for helping with general issues. For example, this will list all files in your English Wikipedia directory: <code>home/wiki/Special:XowaDiag?type=fs.check&wiki=en.wikipedia.org</code>
+
+Right now, it's pretty basic, and will change over the next few releases.
+
+=== Next release: v2.7.1 ===
+I'm going to try to keep the next version stable, so I'll probably only work on XOWA droid items. However, I may add a new Bookmarks page for the HTTP server as well as Android.
+
+For dumps, a lot depends on the Wikimedia dump servers. I'd like to work on German, but would rather wait for an official "July" version. I'll probably rebuild Spanish and Finnish.
+
+== Release: v2.6.4.1 (2015-06-21 20:22 Sun) ==
+=== XOWA moving from sourceforge.net to github.com ===
+In light of SourceForge [http://www.reddit.com/r/sysadmin/comments/39xaa0/sourceforge_hijacks_firefox_project/ aggressively] [https://notepad-plus-plus.org/news/notepad-plus-plus-leaves-sf.html taking] [http://www.i-programmer.info/news/136-open-source/8688-projects-abandon-sourceforge.html ownership] [http://fossforce.com/2015/06/sourceforge-not-making-a-graceful-exit/ of] [http://www.infoworld.com/article/2929732/open-source-software/sourceforge-commits-reputational-suicide.html other] [http://sourceforge.net/u/sf-editor1/profile/ open][http://sourceforge.net/u/sf-editor2/profile/ -source] [http://sourceforge.net/u/sf-editor3/profile/ projects], I've decided to move XOWA to github.com.
+
+I'm still in the process of transitioning the xowa.sourceforge.net website as well as other links, but plan to be fully off within a month. I'll still check the sourceforge discussion boards, as well as leave some links up for a period of time. But all future releases will be at https://github.com/gnosygnu/xowa/releases/ while discussions will be at https://github.com/gnosygnu/xowa/issues/.
+
+=== Images not being downloaded due to Wikimedia change from http to https ===
+As per [https://blog.wikimedia.org/2015/06/12/securing-wikimedia-sites-with-https/ this blog post], Wikimedia has started moving all traffic to https. Some of this seems to have been implemented during the past week. As a result, XOWA was failing in connections to the Wikimedia servers because it was using http.
+
+For v2.6.4, I updated the links to https. Image downloads (and api calls) now work.
+
+=== English Wikipedia image update for 2015-06-02 ===
+This was a long time in coming. The last good build was back in April. The main problem was that the dump server had been offline for all of May. There were also some XOWA issues, and I had to patch the new code to handle v2 as well as v1.
+
+Image updates are currently a little confusing. There are currently 2 versions of image databases for English Wikipedia.
+* v1: These are ".sqlite" databases in "/xowa/file/en.wikipedia.org/" directory. These were released in 2013-11. 
+* v2: These are ".xowa" databases in "/xowa/wiki/en.wikipedia.org/" directory. The databases are about 3 GB each. These were released in 2015-04
+
+v1 is obsolete. I needed to make these changes for Android, as well as to simplify future deployments. I will still generate updates for it for the next year, but users are encourage to move over to a v2 series.
+
+=== Next release: v2.6.5 ===
+I didn't get any of the planned changes done for this week, as both the table of contents and bookmarks were large items. I'm planning to work on them over the next few weeks.
+
+Instead, for v2.6.5, I'm planning to release new versions of SWT and XULRunner. This will bring XOWA a little up to date with recent Mozilla Firefox core changes, as well as take care of other defects (primarily, print page)
+
+For wikis, I'm going to upload the English Wikipedia HTML databases, and try to get German going as well.
+
 == Release: v2.6.3.1 (2015-06-14 18:50 Sun) ==
 I'm trying something different with blog entries. I'm going to expand upon changes in the current release here, and give a preview of next week's release. I think the prior method was not offering much information. The new way takes more time to write, but hopefully it will be worth it.
 
@@ -63,3 +122,4 @@ Development-wise, I'm planning the following
 * Update the home wiki to run from a sqlite database
 
 Finally, for image databases, I'm only planning to upload the latest images for 2015-06-02 English Wikipedia. I'll be uploading v2 as well as v1 (.sqlite3)
+
