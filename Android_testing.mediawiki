@@ -1,0 +1,37 @@
+See also [[Android]]
+
+* The apk works on the following devices:
+** Samsung Galaxy S (Froyo)
+** Samsung Galaxy Note 2 (KitKat)
+** Samsung Galaxy Tab 4 (KitKat)
+** Andy - (Android Version 4.2.2; GT-P5200) ** (by Anselm on emulator)
+** blue stack - (Android Version 4.4.2; Model GT-N7100) ** (by Anselm on emulator)
+** Genymotion - Google Nexus 10 - 5.1.0 - API 22 - 2560x1600 ** (by Anselm on emulator)
+** Genymotion - Google Nexus 4 - 4.1.1 - API 16 - 768x1280 ** (by Anselm on emulator)
+** Genymotion - Google Nexus 4 - 4.4.4 - API 19 - 768x1280 ** (by Anselm on emulator)
+** Genymotion - Google Nexus 7 2013 - 4.4.4 - API 19 - 1200x1920 ** (by Anselm on emulator)
+** Genymotion - HTC Evo - 4.3 - API 18 - 720x1280 ** (by Anselm on emulator)
+** Genymotion - HTC One XL - 4.1.1 - API 16 - 720x1280 ** (by Anselm on emulator)
+** Genymotion - LG Optimus L3 II - 4.1.1 - API 16 - 240x320 ** (by Anselm on emulator)
+** Genymotion - Motorola Droid Razr - 4.1.1 - API 16 - 540x960 ** (by Anselm on emulator)
+** Genymotion - Motorola Moto X - 4.2.2 - API 17 - 720x1280 ** (by Anselm on emulator)
+** Genymotion - Samsung Galaxy Note 2 - 4.3 - API 18 - 720x1280 ** (by Anselm on emulator)
+** Genymotion - Samsung Galaxy Note 3 - 4.4.4 - API 19 - 1080x1920 ** (by Anselm on emulator)
+** Genymotion - Samsung Galaxy S4 - 4.4.4 - API 19 - 1080x1920 ** (by Anselm on emulator)
+** Genymotion - Sony Xperia Tablet Z - 4.1.1 - API 16 - 1920x1200 ** (by Anselm on emulator)
+** Genymotion - Sony Xperia Z - 4.3 - API 18 - 1080x1920 ** (by Anselm on emulator)
+* The apk works after shutting down and starting the virtual device
+** Genymotion - Google Nexus 9 - 5.1.0 - API 22 - 2048x1536 (by Anselm on emulator)
+* The apk hangs on these devices
+** Genymotion - Google Nexus 4 - 5.0.0 - API 21 - 768x1280 (by Anselm on emulator)
+** Genymotion - Google Nexus 5 - 5.1.0 - API 22 - 1080x1920 (by Anselm on emulator)
+** Genymotion - Google Nexus 7 - 5.1.0 - API 22 - 800x1280 (by Anselm on emulator)
+** Genymotion - HTC Evo - 4.1.1 - API 16 - 720x1280 (by Anselm on emulator)
+** Genymotion - HTC Evo - 4.2.2 - API 17 - 720x1280 (by Anselm on emulator)
+** Genymotion - Motorola Moto X - 4.4.4 - API 19 - 720x1280 (by Anselm on emulator)
+* The apk does not work on these devices:
+** Genymotion - Motorola Moto X - 4.3 - API 18 - 720x1280 (by Anselm on emulator)
+* Currently, only the following wikis are available:
+** Simple Wikipedia (text and images)
+** English Wikipedia (text)
+* Functionality is limited to browsing pages in the Main namespace only
