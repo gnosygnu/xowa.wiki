@@ -12,6 +12,33 @@ Change log items are divided into categories. Any release will have one or more 
 * '''doc''': Documentation changes. Primarily in home wiki
 * '''dev''': Code-related changes. Will not be noticeable.
 
+== v2.7.1.1 (2015-07-05) ==
+'''fix'''
+*<nowiki>Css: Download css files using http not https (affects blank logos when importing new wikis) {detected by gnosygnu.gui}</nowiki>.
+*<nowiki>Css: Handle circular css calls (affects css not downloading) {detected by gnosygnu.gui}</nowiki>.
+*<nowiki>Make.Images: Fix broken image dbs {detected by gnosygnu.build.warning}</nowiki>. [broken since:v2.6.4.1: v1 image update]
+
+'''package'''
+*<nowiki>Package: Release Android images for English Wikipedia</nowiki>.
+
+'''change'''
+*<nowiki>Gui.Status: Default to showing full url, not shortened one; EX:"home/wiki/Main_Page" not "home/Main_Page" {detected by pirate}</nowiki>.
+*<nowiki>Options: Add option to show short link</nowiki>. See: [[Help:Options/Window]]
+
+'''minor'''
+*<nowiki>File: Fix middle-click on XOWA logo opening up blank page (affects Main_Page property not implemented for .tdb wikis) {detected by pirate}</nowiki>. [broken since:v2.6.4.1]
+*<nowiki>FirefoxAddon: Fix clicking links in wiki sidebar; EX:click link to simple.wikipedia.org in wiki sidebar -> should not fail {detected by pirate}</nowiki>.
+*<nowiki>FirefoxAddon: Fix "XOWA home" not opening home/wiki/Main_Page {detected by pirate}</nowiki>.
+*<nowiki>FirefoxAddon: Fix clicking on XOWA logo not opening home/wiki/Main_Page {detected by pirate}</nowiki>.
+
+'''doc'''
+*<nowiki>Help: Remove "Setup ImageMagick / Inkscape" from Main_Page</nowiki>. See: [[Main_Page]]
+*<nowiki>Help: Add instructions for Maintaining wikis {detected by pirate}</nowiki>. See: [[Help:Maintaining_wikis]]
+
+'''dev'''
+*<nowiki>Html.Javascript: Add support for html grid</nowiki>.
+*<nowiki>Make.Images: Do not fail if bin is missing from v1 databases; EX:sv.wikipedia.org {detected by gnosygnu.build.warning}</nowiki>.
+
 == v2.6.5.1 (2015-06-28) ==
 '''major'''
 *<nowiki>SWT: Update SWT to v4.5 (affects printing not working); EX:/bin/your_os_name/swt/</nowiki>. See: [[Help:SWT]]
