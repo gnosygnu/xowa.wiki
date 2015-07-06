@@ -1,3 +1,31 @@
+== Release: v2.7.1.1 (2015-07-05 19:30 Sun) ==
+=== Upload of English Wikipedia files for Android Alpha ===
+I finished uploading the files for English Wikipedia. Note that these files are just like the 2015-04 set, except that the max file size is 1.5 GB instead of 3 GB. Android can't use 3 GB files.
+
+Unfortunately, right now, there are 3 types of sets for English Wikipedia: v1, v2a and v2b. See [[Help:Set_up_English_Wikipedia]] for more details. Users are strongly encouraged to download the new 2015-06 set (v2b), especially if they're going to use Android. However, I will continue to support monthly updates for v1 and v2a over the next year.
+
+For more information on setting up English Wikipedia, see [[Help:Android/Alpha]]
+
+XOWA droid can now run a complete version of English Wikipedia. Of course, I'll be making many more changes in the upcoming months. If you come across any bugs or have any suggestions, feel free to drop by and give me some feedback as per [[Help:Feedback]]
+
+=== Fixes for CSS generation ===
+v2.7.1 fixes some minor CSS generation issues. The main problem was due to Wikimedia replacing http with https. This would have caused new wikis to have blank logos in the upper left hand corner. If you have a blank logo, try the following (using Simple Wikipedia as an example):
+
+* Close XOWA
+* Delete this folder: {{#invoke:Xowa_url|plat_url|user/anonymous/wiki/simple.wikipedia.org}}
+* Restart XOWA and visit <code>simple.wikipedia.org/wiki/Main_Page</code>
+
+=== Minor fixes for Firefox Addon ===
+There were some minor Firefox Addon issues that primarily affected Linux versions of Firefox. The most significant one was that the "XOWA Home" button in the toolbar did not work. There were a few other url issues with clicking items in the sidebar.
+
+=== Fixes for image database generation ===
+I tried to resume image database generation this week, but ran into a few snags. I make a handful of fixes to the image db generation.
+
+=== Next release: v2.7.2 ===
+I spent most of the week on infrastructure for a new Bookmarks page that would work across XOWA versions of GUI, HTTP Server and Android. This UI infrastructure should also be the foundation for upcoming changes to the HTTP server as well as a future rewrite of the Options pages. I didn't want to release this for v2.7.1, but I will release it for v2.7.2. I'm also going to work on getting a new build of the Android Alpha with a few minor features.
+
+I fell behind on dumps this week. I'm generating <s>Finnish</s> Swedish now, and will be uploading them during the week. Spanish should follow suit afterwards. Unfortunately, the Wikimedia dump servers look like they are having problems, so I may continue with refreshes of Japanese. Once the dumps resolve, I'll work on updates for English, German, French and Arabic.
+
 == Release: v2.6.5.1 (2015-06-28 21:30 Sun) ==
 === Updated versions of SWT and XULRunner ===
 XOWA had been using 3-year old versions of SWT and XULRunner. Unfortunately, I haven't been able to update due to this SWT bug: https://bugs.eclipse.org/bugs/show_bug.cgi?id=429739
