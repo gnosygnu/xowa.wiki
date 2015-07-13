@@ -12,6 +12,38 @@ Change log items are divided into categories. Any release will have one or more 
 * '''doc''': Documentation changes. Primarily in home wiki
 * '''dev''': Code-related changes. Will not be noticeable.
 
+== v2.7.2.1 (2015-07-12) ==
+'''major'''
+*<nowiki>Import.Online: Handle missing latest links at dumps.wikimedia.org {detected by gnosygnu.gui}</nowiki>.
+*<nowiki>HttpServer: Rewrite HTTP Server to handle POST messages</nowiki>.
+
+'''add'''
+*<nowiki>ParserFunctions.Lang: Add support for "gender" function (affects es.v Main_Page showing [[:Plantilla:Género:]]) {detected by gnosygnu.gui}</nowiki>. See: https://es.wikivoyage.org/wiki/Página_principal
+*<nowiki>ParserFunctions: Add String Utility functions for non WMF wikis (affects nethack wiki not showing correct monster template); EX:{{#replace:abc|b|B}} {requested by pirate}</nowiki>. See: http://nethackwiki.com/wiki/Vecna
+
+'''package'''
+*<nowiki>Package: Release image update for Spanish wikis</nowiki>. See: https://archive.org/details/Xowa_eswiki_latest
+*<nowiki>Package: Release image update for Japanese wikis</nowiki>. See: https://archive.org/details/Xowa_jawiki_latest
+*<nowiki>Package: Release image update for Swedish wikis</nowiki>. See: https://archive.org/details/Xowa_svwiki_latest
+
+'''significant'''
+*<nowiki>Xtn.Timeline: Do not freeze up Web Browser when viewing pages with timeline {detected by anonymous}</nowiki>. See: localhost:8080/home/wiki/Help:Diagnostics/Javascript/Timeline https://en.wikipedia.org/wiki/Solar_System
+*<nowiki>Wikidata: Do not escape slashes in default globe value of earth (affects many missing coordinates in es.w pages); EX:globe: -> http://www.wikidata.org/entity/Q2  x> http:\/\/www.wikidata.org\/entity\/Q2  {detected by gnosygnu.gui}</nowiki>. See: https://es.wikipedia.org/wiki/Guerra_civil_en_el_este_de_Ucrania
+
+'''minor'''
+*<nowiki>Gui: Do not crash when right clicking on new tab {detected by anonymous}</nowiki>.
+*<nowiki>Parser.Lnki: Do not parse width from lnki caption of "1234xTextpx" (affects several es.b pages have extremely large image at start) {detected by gnosygnu.gui}</nowiki>. See: https://es.wikibooks.org/wiki/Alimentación_infantil
+
+'''trivial'''
+*<nowiki>Css: Warn if 0 byte files are downloaded during CSS import {detected by gnosygnu.gui}</nowiki>.
+*<nowiki>Parser.Lnki: Handle nested gallery tags (affects 1 es.w page with mistakenly nested gallery); EX:&lt;gallery>&lt;ref>&lt;gallery> {detected by gnosygnu.gui}</nowiki>. See: https://es.wikipedia.org/wiki/Arquitectura_medieval
+
+'''dev'''
+*<nowiki>Source: Replace Err object with Exc</nowiki>.
+*<nowiki>Make.Images: Always delete css when building databases {detected by gnosygnu.gui}</nowiki>. See: https://sv.wikiversity.org/wiki/Portal:Huvudsida
+*<nowiki>Make.Images: Show better error message when page not inserted due to duplicate keys {detected by gnosygnu.build.warning}</nowiki>.
+
+
 == v2.7.1.1 (2015-07-05) ==
 '''fix'''
 *<nowiki>Css: Download css files using http not https (affects blank logos when importing new wikis) {detected by gnosygnu.gui}</nowiki>.
@@ -115,111 +147,3 @@ Change log items are divided into categories. Any release will have one or more 
 
 '''dev'''
 *<nowiki>Database: Add tbl_exists method</nowiki>.
-
-
-== v2.5.4.1 (2015-05-25) ==
-'''major'''
-*<nowiki>Javascript: Highlight all words when finding text {contributed by anonymous4}</nowiki>. See: press Ctrl+F and type
-*<nowiki>File: Download files into *-file-user.xowa databases (no more #meta)</nowiki>. See: [[Help:Files]]
-*<nowiki>File: Show File page if clicking on image without commons while online</nowiki>. See: https://en.wikipedia.org/wiki/File:Volcán_Chimborazo,_%22El_Taita_Chimborazo%22.jpg
-*<nowiki>File: Show File page if clicking on image without commons while offline (using nearest sized image)</nowiki>. See: https://en.wikipedia.org/wiki/File:Volcán_Chimborazo,_%22El_Taita_Chimborazo%22.jpg
-*<nowiki>File: Create new caching system</nowiki>. See: [[Help:Options/Files]]
-*<nowiki>Doc: Document command-line build for generating image databases</nowiki>. See: [[Help:Import/Command-line/Thumbs]]
-*<nowiki>Android: Upload Android alpha for simplewiki</nowiki>. See: [[Help:Android/Alpha]]
-
-'''fix'''
-*<nowiki>File: Download full "file resolution" when clicking on file {detected by gnosygnu.gui}</nowiki>. See: https://en.wikipedia.org/wiki/File:Volcán_Chimborazo,_%22El_Taita_Chimborazo%22.jpg
-*<nowiki>Redlinks: Fix redlinks sometimes not being generated {detected by gnosygnu.gui}</nowiki>. See: [[Special:XowaPageHistory]] [broken since:v2.5.2]
-
-'''change'''
-*<nowiki>ParserFunctions: Handle {{ns:-1}} for Special namespace (affects Random work and Random author not working in en.s) {detected by and0r}</nowiki>. See: https://en.wikisource.org
-
-'''significant'''
-*<nowiki>Package: Reduce max file size to 1.5 GB to fit inside Android 2.1 GB limit {detected by gnosygnu.gui}</nowiki>.
-
-'''minor'''
-*<nowiki>Parser: Clear page variables in prefs_mgr (affects duplicate references on Option pages) {detected by gnosygnu.gui}</nowiki>. See: [[Help:Options/Window]]
-
-'''trivial'''
-*<nowiki>Import: Do not fail when importing and old file database exists {detected by gnosygnu.gui}</nowiki>.
-*<nowiki>Javascript: Move javascript find to js file; EX:/xowa/bin/any/xowa/html/res/src/xowa/find</nowiki>.
-
-'''dev'''
-*<nowiki>HTML: Allow WebKit as alternate file-browser; EX:browser_type = 'webkit'</nowiki>. See: /xowa/xowa.gfs
-*<nowiki>Source: Add Xou_user interface</nowiki>.
-*<nowiki>Source: Clean up List_adp, Hash_adp, Ordered_hash</nowiki>.
-*<nowiki>Source: Replace new_ascii with new_a7 and new_utf8 with new_u8</nowiki>.
-*<nowiki>Source: Replace Io_mgr._ with Io_mgr.I</nowiki>.
-
-== v2.5.2.2 (2015-05-12) ==
-'''fix'''
-*<nowiki>Wikidata: Fix broken wikidata import; EX:ns_subpages; ns_content {detected by Tim Weigel}</nowiki>. [broken since:v2.4.4]
-
-'''change'''
-*<nowiki>Import: Comment out delete-all command in xowa_build.gfs (affects command-line deleting all files if user did not comment out) {detected by anonymous}</nowiki>.
-
-'''dev'''
-*<nowiki>Tests: Use OS-specific new-line for jtidy test (affects 1 test failing on Linux / Mac OS X) {detected by anonymous4}</nowiki>.
-*<nowiki>Tests: Set correct root path for OS X (affects 20+ tests failing on Mac OS X) {detected by anonymous4}</nowiki>.
-*<nowiki>Tests: Ignore null reference in TextBox (affects 20+ tests failing on Mac OS X) {detected by anonymous4}</nowiki>.
-*<nowiki>Source: Suppress resource leak warnings in Eclipse Luna {detected by anonymous4}</nowiki>.
-
-
-== v2.5.2.1 (2015-05-11) ==
-'''change'''
-*<nowiki>Css: Handle css urls with root path (affects wiki logo not showing in top-right hand corner); EX:/dir/file.png {detected by gnosygnu.gui}</nowiki>. See: https://simple.wikipedia.org
-
-'''fix'''
-*<nowiki>Css: Fix insert for css config in core wiki database (affects new wikis generated with no css in database) {detected by gnosygnu.gui}</nowiki>. [broken since:v2.5.1]
-
-'''minor'''
-*<nowiki>Css: Handle css urls with relative urls; EX:/dir/a/../b/c.png {detected by gnosygnu.gui}</nowiki>.
-*<nowiki>Gui: Support numeric keycodes for keybindings; EX:key.#10</nowiki>.
-*<nowiki>Gui: Support kepad_enter; EX:key.keypad_enter or key.16777296</nowiki>.
-
-'''trivial'''
-*<nowiki>Score: Do not throw error if timidity is missing {detected by gnosygnu.gui}</nowiki>. See: https://fr.wikiversity.org/wiki/Pentatoniques_altérées/Gammes_avec_deux_notes_altérées
-
-'''dev'''
-*<nowiki>Android: Support redlinks</nowiki>.
-
-== v2.5.1.2 (2015-05-05) ==
-'''fix'''
-*<nowiki>Gui: Do not scroll to anchor when opening page in background tab (affects link-clicks in macosx being off by 4 pixels) {detected by anonymous4}</nowiki>.
-
-== v2.5.1.1 (2015-05-04) ==
-'''major'''
-*<nowiki>Options: Redesign Option pages to use tab interface {contributed by anonymous4}</nowiki>. See: [[Help:Options/Window]]
-*<nowiki>Gui: Reduce page load errors due to popups (affects page sometimes loading incorrectly when popup is also loading); EX:hover over link and middle-click on it {detected by gnosygnu.gui}</nowiki>. See: https://en.wikipedia.org/wiki/Mark_Rolston (See &#91;[Private Mark Drake]] link)
-
-'''fix'''
-*<nowiki>File: Read images from a standalone directory for non-wikimedia wikis; EX:C:\my_wikia_images {detected by gnosygnu.gui}</nowiki>. [broken since:v2.2.4]
-
-'''add'''
-*<nowiki>Options: Add Show keybinding {contributed by gnosygnu}</nowiki>. See: [[Help:Options/Shortcuts]]
-
-'''package'''
-*<nowiki>Package: Release image rebuild for English wikis</nowiki>. See: https://archive.org/details/Xowa_enwiki_latest
-*<nowiki>Package: Release image rebuild for Korean wikis</nowiki>. See: https://archive.org/details/Xowa_kowiki_latest
-
-'''significant'''
-*<nowiki>Wikisource: Update Page / Index namespaces for all wikisource pages (affects non-English wikisource pages not showing content (9 in ko.s)) {detected by gnosygnu.build.warning}</nowiki>. See: https://ko.wikisource.org/wiki/님의_노래 https://ko.wikisource.org/wiki/삼국유사/권제1 https://ko.wikisource.org/wiki/삼국사기/권34 https://ko.wikisource.org/wiki/단군론
-*<nowiki>Indicator: Ignore multiple indicators (affects many en.s showing multiple icons in top-right hand corner) {detected by gnosygnu.gui}</nowiki>. See: https://en.wikisource.org/wiki/The_Parochial_System_(Wilberforce,_1838)
-*<nowiki>Indicator: Do not show indicators from &lt;page> (affects many en.s mainspace pages showing unnecessary indicators) {detected by gnosygnu.gui}</nowiki>. See: https://en.wikisource.org/wiki/The_Parochial_System_(Wilberforce,_1838) https://en.wikisource.org/wiki/Index:The_Parochial_System_(Wilberforce,_1838).djvu
-*<nowiki>Javascript: Add TitleRewrite gadget (affects several pt.s pages showing h1 tag in body of text) {detected by anonymous}</nowiki>. See: https://pt.wikisource.org/wiki/Autor:Florbela_Espanca
-*<nowiki>Search: Limit cancel to one wiki's search, not all wikis {detected by gnosygnu.gui}</nowiki>. See: https://en.wikipedia.org/wiki/Special:Search/Earth*
-*<nowiki>Command-line: Fix command-line for fetch_page not working {detected by anonymous}</nowiki>. See: java -jar xowa_macosx_64.jar --app_mode cmd --cmd_text "app.shell.fetch_page('simple.wikipedia.org/wiki/Earth' 'html');"
-
-'''minor'''
-*<nowiki>Options: Do not reuse existing parser context for preferences pages (affects Options pages sometimes showing up with incorrect css) {detected by gnosygnu.gui}</nowiki>.
-*<nowiki>Search: Remove unnecessary synchronization blocks when doing multi-wiki searches (affects random application freezes) {detected by gnosygnu.gui}</nowiki>.
-*<nowiki>Gui: Load page when middle-clicking on link with anchor {detected by gnosygnu.gui}</nowiki>. See: https://en.wikipedia.org/wiki/Mark_Rolston (See &#91;[Private Mark Drake]] link)
-*<nowiki>Gui: Scroll to anchor when opening page in background tab {detected by gnosygnu.gui}</nowiki>. See: https://en.wikipedia.org/wiki/Mark_Rolston (See &#91;[Private Mark Drake]] link)
-
-'''trivial'''
-*<nowiki>Language: Add new language code: awa (affects none); {detected by gnosygnu.lang.warning}</nowiki>.
-*<nowiki>Wikisource: Ignore \n at end of "to" page number (affects 3 en.s pages not showing content); EX:&lt;pages to="123\n"/> {detected by gnosygnu.build.warning}</nowiki>. See: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Boissier,_Marie_Louis_Antoine_Gaston https://en.wikisource.org/wiki/1911_Encyclopædia_Britannica/Boissonade_de_Fontarabie,_Jean_François https://en.wikisource.org/wiki/1911_Encyclopædia_Britannica/Boissy_d'Anglas,_François_Antoine_de
-*<nowiki>Wikisource: Ignore TOOLBOXEND in sidebar (affects unnecessary log messages) {detected by gnosygnu.gui}</nowiki>. See: https://en.wikisource.org/wiki/Main_Page
-
-'''dev'''
-*<nowiki>Android: Parameterize css path</nowiki>.
