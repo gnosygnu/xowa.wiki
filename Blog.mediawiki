@@ -1,3 +1,44 @@
+== Release: v2.7.2.1 (2015-07-12 17:40 Sun) ==
+=== Handle incomplete XML datadumps at http://dumps.wikimedia.org/backup-index.html ===
+
+WMF is currently having problems with the XML data dumps. Unfortunately, it failed in a way to break auto-dump downloading in [[Help:Import/List|Import Online]]. Basically, the "latest-pages-articles.xml.bz2" file is being wiped out in the new multi-phase dump. See https://phabricator.wikimedia.org/T89273 and https://lists.wikimedia.org/pipermail/xmldatadumps-l/2015-July/001156.html
+
+v2.7.2 now goes back one dump month if the "latest-pages-articles.xml.bz2" is not there. In the case of Japanese Wikipedia, it does this:
+* Checks http://dumps.wikimedia.org/jawiki/latest/
+** If the file exists, download it.
+** If the file doesn't exist, go to http://dumps.wikimedia.org/jawiki/20150602/ and try to download it
+
+=== Image updates for Spanish, Japanese, and Swedish ===
+
+I uploaded new wikis for [https://archive.org/details/Xowa_eswiki_latest Spanish], [https://archive.org/details/Xowa_svwiki_latest Swedish] and [https://archive.org/details/Xowa_jawiki_latest Japanese].
+
+=== Support for Extended String Functions for non WMF wikis (Wikia, Nethack) ===
+
+This was noted in [https://github.com/gnosygnu/xowa/issues/5 this github issue]. Some non Wikimedia Foundation wikis such as Wikia wikis and the nethack wiki use extended string functions like &#123;{#replace}}, &#123;{#sub}}, &#123;{#count}}, etc.. I ended up implemented these, as they were not difficult, and they are prevalent in a lot of MediaWiki installations.
+
+=== Rewritten HTTP server engine to support POST requests ===
+
+First, many thanks again to Mattze96 for the great HTTP server. It's been running fine for a year and a half, and been easy to patch. However, new features were needed for the HTTP server including:
+
+* Support for POST and other AJAX calls
+* Server-side events
+* More logging
+* Unit testing capabilities
+
+Due to the changes involved, a rewrite of the core was easier and than trying to patch the existing piece. The new HTTP server engine is still a work in progress, but it is stable enough to introduce. 
+
+In addition, I fixed a bug with the Timeline javascript. For some reason, it failed in Firefox, but strangely not in XULRunner. Thanks to MDE for reporting it.
+
+=== Minor parser changes ===
+
+There were a handful of minor parser changes. The most meaningful was support for the &#123;{gender}} function as well as a fix for coordinates and a bad default value of "&#104;ttp:\\/\\/www.wikidata.org\\/entity\\/Q2".
+
+===Next release: v2.7.3===
+
+I was tempted to include the new Bookmarks page for v2.7.2, but I wanted to hold off and try to add some features such as bookmark folders and drag-and-drop. Unfortunately it's a blocking task for Android, as it stops me from adding the home wiki to Android. I'm going to try again to get it in for v2.7.3. I'll also work on a refresh of the Android Alpha.
+
+For dumps, I'm in a holding pattern until WMF resumes. See https://lists.wikimedia.org/pipermail/xmldatadumps-l/2015-July/001160.html . I'll try to update Ukrainian, Persian and Bengali as they are quite old, but I'm still holding off on English, German, French and Arabic.
+
 == Release: v2.7.1.1 (2015-07-05 19:30 Sun) ==
 === Upload of English Wikipedia files for Android Alpha ===
 I finished uploading the files for English Wikipedia. Note that these files are just like the 2015-04 set, except that the max file size is 1.5 GB instead of 3 GB. Android can't use 3 GB files.
