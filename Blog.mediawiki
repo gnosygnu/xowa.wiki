@@ -1,3 +1,31 @@
+== Release: v2.7.3.1 (2015-07-19 20:00 Sun) ==
+=== New Bookmarks page. See [[Special:XowaBookmarks]] ===
+The old version of the Bookmarks page was a simple feature. It basically added bookmarks to the bottom of a wiki page. Unfortunately, it was part of the "home" wiki and used the old text database format. I needed to convert the home wiki for Android, but couldn't do it without breaking Bookmarks.
+
+As a result, v2.7.3 now has a new Bookmarks page. These entries get saved in the user database ({{#invoke:Xowa_url|plat_url|xowa.user.anonymous.sqlite3}}) . In addition, it supports HTTP Server mode. For more info, see [[Help:Bookmarks]]
+
+I didn't have time to add folder support for this release. I'm planning to add in the future, but it may wait until I can clear more Android tasks out of the way. If you want this feature, please create an issue at [https://github.com/gnosygnu/xowa/issues github] .
+
+Also, many thanks to anonymous4 for assisting with the HTML and CSS.
+
+=== Fix for Persian Wiki images ===
+It turns out that MediaWiki allows pixel sizes in non-English numbers. For example &#91;[File:A.png|۲۰۰px]] means 200px. Unfortunately, XOWA was interpreting this as no-image-size.
+
+v2.7.3 now supports non-English pixel sizes.
+
+=== Minor miscellaneous fixes ===
+There were a bunch of minor fixes. None of these are worth further explanation, so please take a quick look at the [[Help:Change_log]]
+
+=== New javascript libraries ===
+The new Bookmarks page uses more Javascript libraries. This includes jquery-ui for dragging and resizing as well as notifyjs for notification messages. I updated the existing jquery script to the latest version and also changed some of the core xowa ones.
+
+This will probably become more of a future trend. Future GUI features will appear in Javascript rather than SWT. SWT / XULRunner is sometimes finicky cross-platform, and difficult to debug / reproduce. Meanwhile, GUI features implemented in Javascript can easily be used by the XOWA GUI as well as HTTP Server and Android.
+
+=== Next release: v2.7.4 ===
+I decided to wait on Ukraine, Persian and Bengali wikis one week in order to generate 2015-07 versions (instead of 2015-06). I'll be pushing them out over the course of this week. In addition, English Wikipedia should be completing this week, so I'm hoping to get it out as soon as possible. I'll then go on to German, French and Arabic afterwards.
+
+For v2.7.4, I'm going to move on to converting the home wiki to a sqlite database. Once that's done, I'll refresh the Android Alpha and try to add Bookmarks as well as bunch of other features.
+
 == Release: v2.7.2.1 (2015-07-12 17:40 Sun) ==
 === Handle incomplete XML datadumps at http://dumps.wikimedia.org/backup-index.html ===
 
