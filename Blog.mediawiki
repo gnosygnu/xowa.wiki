@@ -1,3 +1,9 @@
+== Release: v2.7.3.2 (2015-07-20 23:45 Mon) ==
+=== Online download sometimes downloads wikis from your.org instead of wikimedia.org ===
+Unfortunately, a change in v2.7.3.1 caused XOWA to download wikis from your.org for partial dumps.
+
+Thanks to Anselm for continuing on this issue.
+
 == Release: v2.7.3.1 (2015-07-19 20:00 Sun) ==
 === New Bookmarks page. See [[Special:XowaBookmarks]] ===
 The old version of the Bookmarks page was a simple feature. It basically added bookmarks to the bottom of a wiki page. Unfortunately, it was part of the "home" wiki and used the old text database format. I needed to convert the home wiki for Android, but couldn't do it without breaking Bookmarks.
