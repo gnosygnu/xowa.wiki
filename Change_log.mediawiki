@@ -1,7 +1,3 @@
-== v2.7.3.2 (2015-07-20) ==
-'''fix'''
-*<nowiki>Import.Online: Fix import not using the most recent good dump (affects downloads occuring from your.org for partial dumps) {detected by Anselm}</nowiki>. See: [[Help:Options/Import]] [broken since:v2.7.3.1]
-
 == Categories ==
 Change log items are divided into categories. Any release will have one or more of the categories below. In general, the most important categories to review are '''major''', '''fix''', '''change''', '''add''' and '''package'''. The other categories are worth reading, but may be skipped due to lower importance (if they were more important, they would be bumped up to '''major''', '''fix''', '''change''', or '''add''')
 
@@ -15,6 +11,10 @@ Change log items are divided into categories. Any release will have one or more 
 * '''trivial''': Trivial change. Affects a few pages (1 - 10) or trivial application usage. Probably not noticeable.
 * '''doc''': Documentation changes. Primarily in home wiki
 * '''dev''': Code-related changes. Will not be noticeable.
+
+== v2.7.3.2 (2015-07-20) ==
+'''fix'''
+*<nowiki>Import.Online: Fix import not using the most recent good dump (affects downloads occuring from your.org for partial dumps) {detected by Anselm}</nowiki>. See: [[Help:Options/Import]] [broken since:v2.7.3.1]
 
 == v2.7.3.1 (2015-07-19) ==
 '''major'''
