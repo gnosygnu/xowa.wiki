@@ -1,3 +1,14 @@
+== Release: NONE (2015-07-26 21:55 Sun) ==
+I'm skipping the release this week. I'm working on getting the multi-language dropdown for Chinese and Serbian wikis (and any other wikis with variant languages). I ended up rewriting a lot of internal URL logic to support URLs like "zh.wikipedia.org/zh-hans/A" instead of "zh.wikipedia.org/wiki/A". I didn't have much time to work on anything else.
+
+I'll resume work on the other items for 2.8.1.
+
+== Release: v2.7.3.3 (2015-07-21 23:45 Tue) ==
+=== Online download sometimes downloads wikis from your.org instead of wikimedia.org ===
+As per https://github.com/gnosygnu/xowa/issues/7, partial dumps were only importable for time zones west of Greenich Mean Time. v2.7.3.3 fixes it for all time zones.
+
+Yet another thanks to Anselm for working through this issue.
+
 == Release: v2.7.3.2 (2015-07-20 23:45 Mon) ==
 === Online download sometimes downloads wikis from your.org instead of wikimedia.org ===
 Unfortunately, a change in v2.7.3.1 caused XOWA to download wikis from your.org for partial dumps.
