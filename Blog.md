@@ -1,0 +1,1 @@
+Moved to http://gnosygnu.github.io/xowa/blog.html
