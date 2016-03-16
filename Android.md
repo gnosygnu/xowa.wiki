@@ -4,6 +4,9 @@ XOWA is also available as an Android application.
 
 * Android device with Lollipop or higher (testers needed for Kit Kat).
 
+## Devices
+* For device-specific instructions, see [[Android-Devices]]
+
 ## Installation
 
 (This assumes a Windows computer with a microSD card, but other setups are possible. If you have problems, please comment below and I'll help)
