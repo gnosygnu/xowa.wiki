@@ -10,7 +10,7 @@ XOWA is also available as an Android application.
 ## Installation
 
 (This assumes a Windows computer with a microSD card, but other setups are possible. If you have problems, please comment below and I'll help)
-* Download Simple Wiki: https://archive.org/download/Xowa_simplewiki_latest/Xowa_simplewiki_2015-12-06.7z
+* Download Simple Wiki: https://archive.org/download/Xowa_simplewiki_latest/Xowa_simplewiki_2016-03-05.7z
 * Unzip it. You'll have four files
     * simple.wikipedia.org-text.xowa
     * simple.wikipedia.org-html.xowa
