@@ -17,7 +17,7 @@ XOWA is also available as an Android application.
     * simple.wikipedia.org-file.xowa
     * simple.wikipedia.org-file-user.xowa
 * Copy them to your microSD card. For example, if you're on Windows and your microSD card is attached as the X drive, then copy them to "X:\xowa\wiki\simple.wikipedia.org".
-* Download the apk: https://github.com/gnosygnu/xowa/releases/download/v3.3.2.1/xowa_app_android_v3.3.2.1.apk
+* Download the apk: https://github.com/gnosygnu/xowa/releases/download/v3.3.4.1/xowa_app_android_v3.3.4.1.apk
 * Copy the apk to your microSD card. For example, copy it to X:\xowa\xowa_android_app.apk
 * Insert the microSD card in to your Android device
 * Open up File Manager and navigate to the xowa_android_app.apk directory. For example, on an LG G4, you would navigate to "All files" -> "SD card" -> "xowa"
