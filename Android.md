@@ -29,7 +29,7 @@ XOWA is also available as an Android application.
 * XOWA opens to a page that says "Main Page" with only the text "Page not found".
 * Press the menu button in the upper-left hand corner (the three horizontal bars)
 * After the menu slides open, press the "XOWA" item
-* The XOWA file browser opens. Navigate to your simple.wikipedia.org directory by pressing the directories. For example, on an LG G4 phone, you would navigate to "storage", "external_SD", "xowa", "wiki", "simple.wikipedia.org"
+* The XOWA file browser opens. Navigate to your simple.wikipedia.org directory by pressing the directories. For example, on an LG G4 phone, you would navigate to "storage", "CARD-SOME-ID", "xowa", "wiki", "simple.wikipedia.org"
 * In the simple.wikipedia.org directory, check the file "simple.wikipedia.org-text.xowa"
 * Press the "import" link (located above the table)
 * Another screen opens. Press the "simple.wikipedia.org Main Page" link
@@ -41,13 +41,13 @@ XOWA is also available as an Android application.
 
 * The process is similar to Simple Wikipedia, except for the following:
 * Download the HTML dumps
-    * main index: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_core_v3.7z
-    * 1st 2 million articles in main namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_ns-000_part-1.7z
-    * 2nd 2 million articles in main namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_ns-000_part-2.7z
-    * remaining articles in main namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_ns-000_part-3.7z
-    * Portal namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_ns-100.7z
-    * Project namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_ns-004.7z
-    * Category namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-04_html_ns-014.7z
+    * main index: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_core_v3.7z
+    * 1st 2 million articles in main namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_ns-000_part-1.7z
+    * 2nd 2 million articles in main namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_ns-000_part-2.7z
+    * remaining articles in main namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_ns-000_part-3.7z
+    * Portal namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_ns-100.7z
+    * Project namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_ns-004.7z
+    * Category namespace: https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_html_ns-014.7z
 * Unzip them and copy all files to one folder on your microSD card. For example, if you're on Windows and your microSD card is attached as the X drive, then copy them to "X:\xowa\wiki\en.wikipedia.org".
 * Copy as many image databases as you can to your microSD card.
     * https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2015-06-02_file_core.7z
@@ -67,6 +67,7 @@ XOWA is also available as an Android application.
     * https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2015-12-06_file_v2b.7z
     * https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-01-13_file_v2b.7z
     * https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-02-03_file_v2b.7z
+    * https://archive.org/download/Xowa_enwiki_latest/Xowa_enwiki_2016-03-05_file_v2b.7z
 * If you don't have en.wikipedia.org-file-core.xowa and en.wikipedia.org-file-user.xowa, do one of the following:
     * Generate them automatically within desktop XOWA
         * Run XOWA and navigate to any page in en.wikipedia.org
